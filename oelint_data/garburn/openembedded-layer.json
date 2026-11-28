@@ -2,6 +2,7 @@
   "functions": {
     "known": [
       "breakpad_package_preprocess",
+      "confext_image_add_version_identifier_file",
       "do_fitimage",
       "do_image_verity",
       "do_package_check_version_mismatch",
