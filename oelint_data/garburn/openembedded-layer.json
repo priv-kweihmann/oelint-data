@@ -47,10 +47,12 @@
       "FINAL_LIBS",
       "HOST_AND_TARGET_SAME_WIDTH",
       "LDEMULATION",
-      "OEQA_REPRODUCIBLE_EXCLUDED_PACKAGES",
       "PTESTS_FAST_META_OE",
       "PTESTS_PROBLEMS_META_OE",
       "PTESTS_SLOW_META_OE",
+      "PTEST_PGXS_CONF",
+      "PTEST_PGXS_DIR",
+      "RECIPE_HOSTTOOLS",
       "SYSROOT"
     ],
     "renamed": {}

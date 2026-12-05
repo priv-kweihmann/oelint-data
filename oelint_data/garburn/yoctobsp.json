@@ -3,7 +3,15 @@
     "known": []
   },
   "variables": {
-    "known": [],
+    "known": [
+      "BB_CACHE_EXTRAVARS",
+      "BITBAKEDIR",
+      "LAYERNAME",
+      "LAYERRECOMMENDS",
+      "LAYERSERIES_COMPAT",
+      "LAYER_PASSTHROUGH_VARS_PREFIXES",
+      "RECIPE_HOSTTOOLS_DIR"
+    ],
     "renamed": {}
   },
   "replacements": {
