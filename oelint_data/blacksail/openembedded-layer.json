@@ -9,7 +9,6 @@
       "do_scancode",
       "do_scancode_oss",
       "oe_image_systemd_repart_make_ddi",
-      "pgxs_do_install",
       "signing_create_uri_pem",
       "signing_extract_cert_der",
       "signing_extract_cert_pem",
@@ -44,13 +43,15 @@
       "BINDGEN_EXTRA_CLANG_ARGS",
       "EXTRAOPKGCONFIG",
       "FINAL_LIBS",
+      "GITPKGV",
+      "GITPKGVTAG",
+      "GITPKGV_TAG_REGEXP",
       "HOST_AND_TARGET_SAME_WIDTH",
       "LDEMULATION",
       "OEQA_REPRODUCIBLE_EXCLUDED_PACKAGES",
       "PTESTS_FAST_META_OE",
       "PTESTS_PROBLEMS_META_OE",
-      "PTESTS_SLOW_META_OE",
-      "SYSROOT"
+      "PTESTS_SLOW_META_OE"
     ],
     "renamed": {}
   },

@@ -1,10 +1,18 @@
 [
   {
-    "alias": "meta",
-    "excludes": [],
-    "extra-layer": [
-      "kas_config/meta-poky-core-mixin"
+    "alias": [
+      "meta",
+      "oe-core"
     ],
+    "excludes": [],
+    "extra-layer": {
+      "default": [
+        "kas_config/meta-poky-core-mixin"
+      ],
+      "garburn": [
+        "kas_config/meta-poky-core-mixin-newlayerconf"
+      ]
+    },
     "includes": [
       "kas_config/poky-core.yml",
       "kas_config/tweaks-poky-core.yml"
@@ -12,7 +20,10 @@
     "name": "core"
   },
   {
-    "alias": "meta-poky",
+    "alias": [
+      "meta-poky",
+      "meta-yocto-poky"
+    ],
     "excludes": [
       "core"
     ],
@@ -23,7 +34,9 @@
     "name": "yocto"
   },
   {
-    "alias": "meta-yocto-bsp",
+    "alias": [
+      "meta-yocto-bsp"
+    ],
     "excludes": [
       "core",
       "yocto"
@@ -36,7 +49,9 @@
     "name": "yoctobsp"
   },
   {
-    "alias": "meta-oe",
+    "alias": [
+      "meta-oe"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -51,6 +66,9 @@
     "name": "openembedded-layer"
   },
   {
+    "alias": [
+      "meta-oe-initramfs"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -67,7 +85,10 @@
     "name": "meta-initramfs"
   },
   {
-    "alias": "meta-perl",
+    "alias": [
+      "meta-perl",
+      "meta-oe-perl"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -84,6 +105,9 @@
     "name": "perl-layer"
   },
   {
+    "alias": [
+      "meta-oe-python"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -100,7 +124,10 @@
     "name": "meta-python"
   },
   {
-    "alias": "meta-networking",
+    "alias": [
+      "meta-networking",
+      "meta-oe-networking"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -118,7 +145,10 @@
     "name": "networking-layer"
   },
   {
-    "alias": "meta-multimedia",
+    "alias": [
+      "meta-multimedia",
+      "meta-oe-multimedia"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -136,7 +166,10 @@
     "name": "multimedia-layer"
   },
   {
-    "alias": "meta-filesystems",
+    "alias": [
+      "meta-filesystems",
+      "meta-oe-filesystems"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -155,7 +188,10 @@
     "name": "filesystems-layer"
   },
   {
-    "alias": "meta-gnome",
+    "alias": [
+      "meta-gnome",
+      "meta-oe-gnome"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -174,7 +210,10 @@
     "name": "gnome-layer"
   },
   {
-    "alias": "meta-webserver",
+    "alias": [
+      "meta-webserver",
+      "meta-oe-webserver"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -191,7 +230,10 @@
     "name": "webserver"
   },
   {
-    "alias": "meta-xfce",
+    "alias": [
+      "meta-xfce",
+      "meta-oe-xfce"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -212,7 +254,9 @@
     "name": "xfce-layer"
   },
   {
-    "alias": "meta-virtualization",
+    "alias": [
+      "meta-virtualization"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -236,7 +280,9 @@
     "name": "virtualization-layer"
   },
   {
-    "alias": "meta-webkit",
+    "alias": [
+      "meta-webkit"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -253,7 +299,9 @@
     "name": "webkit"
   },
   {
-    "alias": "meta-qt6",
+    "alias": [
+      "meta-qt6"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -287,7 +335,9 @@
     "name": "meta-sca"
   },
   {
-    "alias": "meta-rauc",
+    "alias": [
+      "meta-rauc"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -303,7 +353,9 @@
     "name": "rauc"
   },
   {
-    "alias": "meta-rubygems",
+    "alias": [
+      "meta-rubygems"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -320,7 +372,9 @@
     "name": "rubygems"
   },
   {
-    "alias": "meta-intel",
+    "alias": [
+      "meta-intel"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -335,7 +389,9 @@
     "name": "intel"
   },
   {
-    "alias": "meta-freescale",
+    "alias": [
+      "meta-freescale"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -350,7 +406,9 @@
     "name": "freescale-layer"
   },
   {
-    "alias": "meta-freescale-distro",
+    "alias": [
+      "meta-freescale-distro"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -367,7 +425,9 @@
     "name": "freescale-distro"
   },
   {
-    "alias": "meta-flutter",
+    "alias": [
+      "meta-flutter"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -384,7 +444,9 @@
     "name": "flutter-layer"
   },
   {
-    "alias": "meta-clang",
+    "alias": [
+      "meta-clang"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -399,16 +461,23 @@
     "name": "clang-layer"
   },
   {
-    "alias": "meta-swupdate",
+    "alias": [
+      "meta-swupdate"
+    ],
     "excludes": [
       "core",
       "yocto",
       "yoctobsp",
       "openembedded-layer"
     ],
-    "extra-layer": [
-      "kas_config/meta-swupdate-mixin"
-    ],
+    "extra-layer": {
+      "default": [
+        "kas_config/meta-swupdate-mixin"
+      ],
+      "garburn": [
+        "kas_config/meta-swupdate-mixin-newlayerconf"
+      ]
+    },
     "includes": [
       "kas_config/poky-core.yml",
       "kas_config/poky-meta-poky.yml",
@@ -419,7 +488,9 @@
     "name": "swupdate"
   },
   {
-    "alias": "meta-selinux",
+    "alias": [
+      "meta-selinux"
+    ],
     "excludes": [
       "core",
       "yocto",
@@ -427,9 +498,14 @@
       "openembedded-layer",
       "meta-python"
     ],
-    "extra-layer": [
-      "kas_config/meta-selinux-mixin"
-    ],
+    "extra-layer": {
+      "default": [
+        "kas_config/meta-selinux-mixin"
+      ],
+      "garburn": [
+        "kas_config/meta-selinux-mixin"
+      ]
+    },
     "includes": [
       "kas_config/poky-core.yml",
       "kas_config/poky-meta-poky.yml",

@@ -3,6 +3,7 @@
     "known": [
       "do_archive_pub_cache",
       "do_check_pubspec_lock",
+      "do_configure_native_hooks",
       "do_dump_hook_logs",
       "do_flutter_cargo_setup",
       "do_install_pubspec_lock",
@@ -76,6 +77,7 @@
       "FLUTTER_HOST_TOOLS_LAYOUT",
       "FLUTTER_INSTALL_DIR",
       "FLUTTER_NATIVE_CARGO",
+      "FLUTTER_NATIVE_USER_DEFINES",
       "FLUTTER_NATIVE_VERBOSE",
       "FLUTTER_PREBUILD_CMD",
       "FLUTTER_PUB_ROOT",

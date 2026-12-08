@@ -167,6 +167,7 @@
       "container-host-lxc",
       "container-host-podman",
       "container-registry",
+      "container-registry-secure",
       "kvm-host",
       "meta-virt-dev",
       "meta-virt-host",

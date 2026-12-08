@@ -11,6 +11,7 @@
   "variables": {
     "known": [
       "CUSTOM_LICENSES_PATH",
+      "EXTRAOPKGCONFIG",
       "INITRD_IMAGE",
       "SECURE_BOOT_SIGNING_CERT_HASH",
       "SECURE_BOOT_SIGNING_KEY_HASH",
