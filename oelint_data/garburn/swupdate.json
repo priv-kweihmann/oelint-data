@@ -9,14 +9,15 @@
   },
   "variables": {
     "known": [
-      "LICENSE = \"LicenseRef-core-image-swupdate-CLOSED\"",
-      "LICENSE = \"LicenseRef-core-image-swupdate2-CLOSED\"",
-      "LICENSE = \"LicenseRef-core-image-swupdate-CLOSED\"",
-      "LICENSE = \"LicenseRef-core-image-swupdate2-CLOSED\"",
       "IMAGE_DEPENDS",
       "SWUDEPLOYDIR",
+      "SWUGENERATOR_EXTRA_ARGS",
+      "SWUGENERATOR_FUNCTIONS",
+      "SWUPDATE_ARTIFACTS_DIR",
       "SWUPDATE_IMAGES",
-      "SWUPDATE_IMAGES_FSTYPES"
+      "SWUPDATE_IMAGES_FSTYPES",
+      "SWUPDATE_KEEP_NAMES",
+      "SWUPDATE_UNIQUE_IV"
     ],
     "renamed": {}
   },

@@ -103,3 +103,11 @@ with tempfile.NamedTemporaryFile('r+') as t:
 
     with open(args.destination, 'w') as o:
         json.dump(cnt, o, indent=2)
+
+    # create symlinks for all aliases
+    for alias in args.layer_filter:
+        path = os.path.join(os.path.dirname(args.destination), f'{alias}.json')
+        if path != args.destination and not path.endswith('-oelint-data.json'):
+            if os.path.exists(path):
+                os.remove(path)
+            os.symlink(args.destination, path)

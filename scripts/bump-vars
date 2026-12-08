@@ -57,15 +57,18 @@ def check_hash(name: str, build_dir: str, poky_dir: str, hash: str, alias: str) 
 def add_extra_layer(build_dir: str, poky_dir: str, extra_layer: List[str]) -> List[str]:
     res = []
     for layer in extra_layer:
-        subprocess.check_call(
+        _out = subprocess.check_output(
             f'source {poky_dir}/oe-init-build-env {build_dir} > /dev/null 2>&1 && '
-            f'bitbake-layers add-layer {os.path.join(basepath, layer)}',
+            f'bitbake-layers add-layer {os.path.join(basepath, layer)} && '
+            'bitbake-layers show-layers',
             shell=True,
             universal_newlines=True,
             executable='/bin/bash',
             cwd=build_dir
         )
-        res.append(os.path.basename(layer))
+        for m in re.finditer(r'^(?P<name>.*)\s+(?P<path>/.*)\s+(\d+)', _out, re.MULTILINE):
+            if m.group('path').strip().endswith(layer):
+                res.append(m.group('name').strip())
     return res
 
 
@@ -76,7 +79,7 @@ def run_in_kas(tmpdir: str,
                destination: str,
                hash: str,
                extra_layer: List[str],
-               alias: str,
+               alias: List[str],
                force: bool) -> str:
     try:
         subprocess.check_call(['kas', 'checkout', ':'.join(configs)], cwd=tmpdir)
@@ -85,7 +88,7 @@ def run_in_kas(tmpdir: str,
         changed, sha = check_hash(name, os.path.join(tmpdir, 'build'), os.path.join(tmpdir, 'poky'), hash, alias)
         if not changed and not force:
             return hash
-        _filter_str = [f'--layer_filter={x}' for x in extra_filter + [name, alias]]
+        _filter_str = [f'--layer_filter={x}' for x in extra_filter + [name] + alias]
         subprocess.check_call([f'{basepath}/generate-layer-variables',
                                *_filter_str,
                                os.path.join(tmpdir, 'poky'),
@@ -141,9 +144,9 @@ with open(os.path.join(basepath, 'bump-vars.config.json'), 'r') as i:
             if hash == 'skip':
                 logging.info(f'{name}@{args.release} will be skipped')
                 continue
-            extra_layer = line.get('extra-layer', [])
+            extra_layer = line.get('extra-layer', {}).get(destination_release, []) or line.get('extra-layer', {}).get('default', [])
             destination = os.path.join(datadir, destination_release, f'{name}.json')
-            alias = line.get('alias', 'no-alias')
-            logging.info(f'Creating data file for {name} - [{" ".join(includes)}]')
+            alias = line.get('alias', ['no-alias'])
+            logging.info(f'Creating data file for {name} - [{" ".join(includes)}] - {extra_layer}')
             hash = run_in_kas(t, name, includes, excludes, destination, hash, extra_layer, alias, args.force)
             save_hash(name, args.release, hash)
