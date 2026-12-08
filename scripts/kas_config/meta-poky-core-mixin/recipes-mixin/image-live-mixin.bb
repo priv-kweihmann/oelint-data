@@ -1,4 +1,4 @@
-LICENSE = "CLOSED"
+LICENSE = "MIT"
 
 inherit image-live
 inherit grub-efi-cfg

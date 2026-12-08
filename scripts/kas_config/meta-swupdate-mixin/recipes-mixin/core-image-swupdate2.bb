@@ -1,2 +1,2 @@
-LICENSE = "CLOSED"
+LICENSE = "MIT"
 inherit swupdate
