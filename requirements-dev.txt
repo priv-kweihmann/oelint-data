@@ -1,6 +1,6 @@
 bump-my-version == 1.8.8
 build ~= 1.6
 kas ~= 5.5
-oelint-adv ~= 9.14
+oelint-adv ~= 9.15
 twine == 7.0.0
 wheel ~= 0.48
